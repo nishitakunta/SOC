@@ -67,7 +67,12 @@ try:
                 risk_score=excluded.risk_score,
                 priority=excluded.priority,
                 action=excluded.action,
-                status='OPEN',
+                status =
+CASE
+WHEN incidents.status='RESOLVED'
+THEN incidents.status
+ELSE 'OPEN'
+END,
                 updated_at=CURRENT_TIMESTAMP
             """,
             (

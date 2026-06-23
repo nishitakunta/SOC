@@ -92,13 +92,7 @@ if not AuthManager.is_logged_in():
                     "❌ Invalid username or password"
                 )
 
-    st.markdown("""
-    <div class="demo-cred">
-        <strong>Demo Credentials</strong><br>
-        Username: <code>admin</code><br>
-        Password: <code>admin</code>
-    </div>
-    """, unsafe_allow_html=True)
+
 
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -283,7 +277,7 @@ try:
     # ----------------------------------------------
 
     c1, c2, c3, c4 = st.columns(4)
-
+    
     with c1:
         st.metric(
             "🔴 Critical",
@@ -323,7 +317,48 @@ try:
                 ]
             )
         )
+    avg_risk = round(
+    df["risk_score"].mean(),
+    2
+)
 
+    resolved = len(
+    df[df["status"] == "RESOLVED"]
+)
+
+    investigating = len(
+    df[df["status"] == "INVESTIGATING"]
+)
+
+    open_incidents = len(
+    df[df["status"] == "OPEN"]
+)
+
+    m1, m2, m3, m4 = st.columns(4)
+
+    with m1:
+        st.metric(
+        "📊 Avg Risk",
+        avg_risk
+    )
+
+    with m2:
+        st.metric(
+        "📂 Open",
+        open_incidents
+    )
+
+    with m3:
+        st.metric(
+        "🔍 Investigating",
+        investigating
+    )
+
+    with m4:
+        st.metric(
+        "✅ Resolved",
+        resolved
+    )
     st.divider()
 
     # ----------------------------------------------

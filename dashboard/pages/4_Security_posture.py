@@ -33,23 +33,21 @@ try:
         st.stop()
     
     # Compute score
+    avg_risk = df["risk_score"].mean()
+
+    score = round(
+    max(
+        0,
+        min(
+            100,
+            100 - avg_risk
+        )
+    )
+    )
     critical = len(df[df["priority"] == "Critical"])
     high = len(df[df["priority"] == "High"])
     medium = len(df[df["priority"] == "Medium"])
     low = len(df[df["priority"] == "Low"])
-    
-    if critical > 10:
-        score = 35
-    elif critical > 5:
-        score = 45
-    elif high > 10:
-        score = 60
-    elif high > 5:
-        score = 75
-    elif medium > 0:
-        score = 85
-    else:
-        score = 95
     
     col1, col2, col3 = st.columns(3)
     with col1:

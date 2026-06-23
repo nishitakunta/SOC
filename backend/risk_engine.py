@@ -62,13 +62,13 @@ try:
 
         def classify(score):
 
-            if score >= 20:
+            if score >= 80:
                 return "Critical"
 
-            elif score >= 10:
+            elif score >= 60:
                 return "High"
 
-            elif score >= 5:
+            elif score >= 30:
                 return "Medium"
 
             else:

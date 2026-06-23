@@ -23,6 +23,24 @@ def get_db():
     return conn
 
 @app.get("/health")
+def health():
+
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.execute("SELECT 1")
+        conn.close()
+
+        return {
+            "status": "healthy",
+            "database": "connected"
+        }
+
+    except Exception:
+
+        raise HTTPException(
+            500,
+            "database unavailable"
+        )
 def health_check():
     return {"status": "healthy"}
 

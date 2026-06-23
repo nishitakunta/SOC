@@ -58,6 +58,16 @@ try:
     ON incidents(status)
     """)
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS audit_logs(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT,
+    action TEXT,
+    target TEXT,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
     conn.commit()
     conn.close()
 

@@ -31,15 +31,15 @@ try:
         scores = {}
 
         threat_weights = {
-            "Recon Activity": 1,
-            "Port Scan": 2,
-            "Brute Force": 3,
-            "Credential Stuffing": 4,
-            "XSS": 4,
-            "SQL Injection": 5,
-            "Directory Traversal": 5,
-            "Command Injection": 7
-        }
+    "Recon Activity": 10,
+    "Port Scan": 15,
+    "Brute Force": 30,
+    "Credential Stuffing": 40,
+    "XSS": 50,
+    "SQL Injection": 70,
+    "Directory Traversal": 75,
+    "Command Injection": 90
+}
 
         for _, row in df.iterrows():
 

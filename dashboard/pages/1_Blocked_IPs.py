@@ -83,6 +83,41 @@ try:
     st.subheader(
         f"📊 Total Blocked IPs: {len(rows)}"
     )
+    critical_blocked = sum(
+    1 for row in rows
+    if row[1] == "Critical"
+)
+
+    high_blocked = sum(
+    1 for row in rows
+    if row[1] == "High"
+)
+
+    avg_risk = round(
+    sum(row[2] for row in rows)
+    / len(rows),
+    2
+)
+
+    c1, c2, c3 = st.columns(3)
+
+    with c1:
+        st.metric(
+        "🚫 Blocked IPs",
+        len(rows)
+    )
+
+    with c2:
+        st.metric(
+        "🔴 Critical Blocked",
+        critical_blocked
+    )
+
+    with c3:
+        st.metric(
+        "📊 Avg Risk",
+        avg_risk
+    )
 
     data = []
 

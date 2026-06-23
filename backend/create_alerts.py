@@ -84,8 +84,14 @@ try:
         # Status-based detections
         # -------------------------
 
-        elif status == 401:
+        elif status == [401,403]:
             threat = "Brute Force"
+        elif "/etc/passwd" in url:
+            threat = "Directory Traversal"
+        elif "powershell" in url:
+            threat = "Command Injection"
+        elif "wget" in url:
+            threat = "Command Injection"
 
         threats.append(
             threat
