@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+.env.*
+
+# Logs
+logs/*.log
+logs/*.txt
+logs/nginx_access.log
+
+# Generated Datasets
+datasets/*.csv
+
+# Database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary
+*.tmp
+*.bak
+
+# API Runtime Files
+blocked_ips.json
+
+# Model Files (if added later)
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
